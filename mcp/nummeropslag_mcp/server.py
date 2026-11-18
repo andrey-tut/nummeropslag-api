@@ -71,9 +71,11 @@ def _get(path: str, params: dict | None = None) -> dict:
     except httpx.HTTPError as e:
         return {"error": "network", "message": str(e)}
     if r.status_code == 401:
-        return {"error": "unauthorized", "message": "Invalid API key."}
+        return {"error": "invalid_key", "message": "Invalid API key."}
+    if r.status_code == 402:
+        return {"error": "quota_exceeded", "message": "Monthly quota used up or plan lacks this endpoint."}
     if r.status_code == 429:
-        return {"error": "rate_limited", "message": "Quota or rate limit exceeded."}
+        return {"error": "rate_limited", "message": "Rate limit exceeded, retry later."}
     if r.status_code == 422:
         return {"error": "invalid_number", "message": "Only valid Danish numbers (8 digits)."}
     if r.status_code >= 400:

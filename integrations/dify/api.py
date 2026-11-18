@@ -32,6 +32,8 @@ def get_json(api_key: str, path: str, params: dict | None = None) -> dict:
             raise ValueError("Invalid Nummeropslag API key.") from error
         if error.code == 422:
             raise ValueError("Enter a valid 8-digit Danish phone number.") from error
+        if error.code == 402:
+            raise RuntimeError("Nummeropslag monthly quota used up or plan lacks this endpoint.") from error
         if error.code == 429:
             raise RuntimeError("Nummeropslag quota or rate limit exceeded.") from error
         raise RuntimeError(f"Nummeropslag API returned HTTP {error.code}: {detail}") from error

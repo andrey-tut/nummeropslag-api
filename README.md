@@ -171,14 +171,25 @@ Restart your client, then ask e.g. *"Is +45 70 10 20 30 spam?"* or *"Who owns 33
 
 ## Errors
 
-Errors use a consistent envelope:
+Errors use a consistent envelope. `message` follows `Accept-Language` (`da` / `en` / `uk`, default `da`);
+branch on `code`, not on the text:
 
 ```json
-{ "error": { "code": "forbidden", "message": "…", "details": {} } }
+{ "error": { "code": "quota_exceeded", "message": "…", "details": { "reason": "quota", "resets_at": "…", "upgrade_url": "…" } } }
 ```
 
-Common codes: `unauthorized` (missing/invalid key), `forbidden` (scope not allowed),
-`rate_limited` (quota exceeded), `not_found`.
+| HTTP | `code` | When |
+|---|---|---|
+| 401 | `invalid_key` | missing, wrong or revoked `X-API-Key` |
+| 402 | `quota_exceeded` | monthly quota used up (`details.reason: "quota"`, `resets_at`) or the plan lacks the endpoint (`reason: "plan_required"`) |
+| 403 | `scope_missing` | the key lacks the scope for this endpoint |
+| 403 | `origin_mismatch` | a site key called from another domain |
+| 404 | `not_found` | unknown resource |
+| 422 | `invalid_number` / `invalid_request` | not an 8-digit Danish number / bad parameter |
+| 429 | `rate_limited` | per-minute limit; honour the `Retry-After` header |
+
+Changed 17.11.2026: `unauthorized` → `invalid_key`, `forbidden` → `scope_missing`,
+`subscription_required` → `quota_exceeded`, and an exhausted quota now returns **402** instead of 429.
 
 ## Data & privacy
 
