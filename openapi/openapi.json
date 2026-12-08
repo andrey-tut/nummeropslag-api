@@ -292,7 +292,8 @@
         "tags": [
           "partner-api"
         ],
-        "summary": "Your API key status (plan, scopes, separate API + MCP quota/usage)",
+        "summary": "Your API key: plan, quota (used/limit/resets_at), scopes, origins",
+        "description": "Key status for the plugin's «Test connection» button (contract C3). No quota is spent.\nA per-site key called from the wrong site answers 403 origin_mismatch here too, so the test\ncatches it. Legacy fields (name, api, mcp, total_calls) are kept for existing clients.",
         "operationId": "partner_me_api_v1_partner_me_get",
         "parameters": [
           {
@@ -1297,6 +1298,18 @@
               }
             ],
             "title": "Assessment"
+          },
+          "external_rating": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Rating"
           },
           "ownership": {
             "anyOf": [
