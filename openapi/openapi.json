@@ -1333,6 +1333,17 @@
               }
             ],
             "title": "Updated At"
+          },
+          "former_contact_until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Former Contact Until"
           }
         },
         "type": "object",
